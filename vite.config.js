@@ -1,5 +1,5 @@
 // vite.config.js
-import react from '@vitejs/plugin-react-swc';
+import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import path from "path";
 import { defineConfig } from 'vite';

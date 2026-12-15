@@ -26,7 +26,8 @@ Reviewed on 2026-10-29. The first pass was a static source review; implementatio
 - Fixed the form runtime and validation issues, added accessible status, and defaulted development to mock mode.
 - Replaced the missing Vite icon, added a description, and removed duplicate/active LogRocket setup while leaving reactivation notes in code.
 - Refreshed the dependency set and lockfile to current compatible releases, migrated the app to React 19, React Router 7, Vite 8, Tailwind CSS 4, and Framer Motion 15, and removed unused packages. ESLint remains on its latest 9.x release because the current React ESLint plugin does not declare ESLint 10 compatibility.
-- Migrated Tailwind and ESLint configuration for their current major versions. The build and lint checks pass; the build reports a 519 kB JavaScript chunk that can be split in a later performance slice.
+- Migrated Tailwind and ESLint configuration for their current major versions and switched to Vite's standard React plugin.
+- Lazy-loaded each page route, reducing the largest JavaScript chunk from 519 kB to 465 kB and removing the build-size warning. The build, lint, and dependency audit pass.
 - Continue removing dead code and any other unused dependencies only after confirming their intended integrations.
 - Verify local routes and all external project/demo links; mark unavailable projects honestly or replace the links.
 
