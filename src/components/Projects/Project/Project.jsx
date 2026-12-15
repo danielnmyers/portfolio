@@ -71,25 +71,16 @@ const Project = ({ project, index }) => {
                     <div className='px-4 pt-2 text-sm text-gray-500'>Live demo coming soon</div>
                 </div>
             )}
-            <motion.div
-                whileHover={{
-                }}
-                whileTap={{
-                    scale: 0.95
-                }}
-                className="flex items-center justify-center text-center w-full rounded-b-3xl"
+            <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${project.title} on GitHub`}
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-b-3xl border-t border-white/15 bg-blue-2 px-4 py-3 font-medium text-white transition-colors hover:bg-blue-1 hover:text-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-cyan-100"
             >
-                <a
-                    href={project.github}
-                    target='_blank'
-                    rel='noreferrer'
-                    title='Project Github Link'
-                    className="border rounded-b-3xl p-3 w-full h-full bg-blue-2 hover:bg-blue-1"
-
-                >
-                    <MarkGithubIcon size={24} /> Github
-                </a>
-            </motion.div>
+                <MarkGithubIcon size={20} aria-hidden="true" />
+                <span>View source</span>
+            </a>
         </motion.div>
     );
 };

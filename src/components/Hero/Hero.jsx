@@ -132,7 +132,7 @@ const Hero = () => {
                                 {project.featuredStack.map((technology) => (
                                     <li
                                         key={technology}
-                                        className="rounded-full border border-white/10 bg-gray-950/60 px-3 py-1 font-mono text-xs text-gray-300"
+                                        className="rounded-full border border-cyan-200/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-medium text-cyan-100"
                                     >
                                         {technology}
                                     </li>
