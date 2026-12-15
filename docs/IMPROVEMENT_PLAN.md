@@ -33,6 +33,7 @@ Reviewed on 2026-10-29. The first pass was a static source review; implementatio
 
 ### Phase 2 — Content and accessibility refresh (remaining)
 
+- The home-page refresh now introduces the Applications Developer role, highlights React/.NET/SQL, and features League and Jammming. A small self-hosted FiraCode Nerd Font Mono subset styles the terminal-inspired stack panel.
 - Refresh the biography, experience details, project descriptions, current-year footer, and contact instructions with current facts from Daniel.
 - Improve responsive navigation, semantic form labels, image alt text, keyboard focus, reduced-motion behavior, and metadata.
 - Review privacy expectations for EmailJS and analytics; add provider-side protections or remove unnecessary data collection.

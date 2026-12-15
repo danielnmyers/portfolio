@@ -11,6 +11,8 @@ const projectsList = [
             "I showcased my proficiency in HTML, CSS, JavaScript, React, version control using Git and " +
             "hosting repositories on GitHub, as well as my knowledge of HTTP requests, responses, " +
             "and authentication with the Spotify API. The source repository is linked below; a self-hosted demo will be added when available.",
+        featuredSummary: "Search Spotify's catalog and turn the results into custom playlists with React.",
+        featuredStack: ["React", "JavaScript", "Spotify API"],
         img: "/images/jammming.png",
         authorName: "Daniel Myers",
         demoSubdomain: "jammming",
@@ -82,6 +84,8 @@ const projectsList = [
             "project for Codecademy's ASP.NET skill path.  For this project, I built a dynamic sports league " +
             "web app with intricate functionalities, including team and player data retrieval, advanced sorting, " +
             "filtering, and dynamic rendering of teams and players' information. The source repository is linked below; a self-hosted demo will be added when available.",
+        featuredSummary: "Explore team and player data, with sorting and filtering, in a multi-page ASP.NET Core app.",
+        featuredStack: ["ASP.NET Core", "Entity Framework", "LINQ"],
         img: "/images/league.png",
         authorName: "Daniel Myers",
         demoSubdomain: "league",

@@ -1,192 +1,156 @@
-// src/components/Hero/Hero.jsx
-import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
 
-import { heroImage } from './heroImage';
+import projectsList from "@components/Projects/projectsList";
+
+const featuredProjects = projectsList.filter((project) => project.featuredSummary);
 
 const Hero = () => {
-    // Hero animations
-    const HeroVariants = {
-        hidden: {
-            opacity: 0,
-            translateY: 300,
-        },
-        visible: {
-            opacity: 1,
-            translateY: 0,
-            transition: {
-                ease: "easeOut",
-                duration: 1,
-            },
-        },
-    };
-
-    // Button animations
-    const ButtonVariants = {
-        initial: {
-            // backgroundColor: "rgb(0, 208, 251)",
-            // color: "rgb(0, 0, 0)",
-            scale: 0,
-            opacity: 0,
-            y: 50
-        },
-        animate: {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.3,
-            }
-        },
-        hover: {
-            scale: 1.1,
-            backgroundColor: "rgb(32, 1, 255)",
-            color: "white",
-            transition: {
-                ease: "easeOut",
-                duration: 0.3,
-            },
-        },
-        tap: {
-            scale: 0.9,
-            transition: {
-                ease: "easeOut",
-                duration: 0.3,
-            },
-        },
-    };
-
-    // Name bounce animation
-    const translateY = useMotionValue(0);
-    const opacity = useTransform(translateY, [300, 0], [0, 1]);
-
-    const firstNameLetters = "Daniel".split("");
-    const middleInitial = "N.".split("");
-    const lastNameLetters = "Myers".split("");
-
-    const letterVariants = {
-        bounce: {
-            scale: 1.1,
-            translateY: [0, -10, 10, 0],
-            color: "yellow",
-            transition: {
-                duration: 0.5,
-            },
-        },
-    };
+    const reduceMotion = useReducedMotion();
 
     return (
-        <div className='bg-gray-900 relative'>
-            <section className='relative container mx-auto max-w-screen-xl px-4 items-center lg:flex pt-16 lg:pt-0 md:px-8 lg:flex-grow z-50'>
-                <motion.div
-                    variants={HeroVariants}
-                    initial='hidden'
-                    animate='visible'
-                    style={{ opacity, translateY }}
-                    className='space-y-4 flex-1 md:text-center lg:text-left lg:px-8 z-10'
-                >
-                    <h1 className='text-white font-bold text-3xl sm:max-lg:text-center pb-2 md:text-4xl xl:text-5xl'>
-                        Hi, I&apos;m
-                        <span className='text-blue-1 whitespace-nowrap'>
-                            &nbsp;
-                            {firstNameLetters.map((letter, index) => (
-                                <motion.span
-                                    style={{ display: "inline-block" }}
-                                    key={index}
-                                    variants={letterVariants}
-                                    whileHover='bounce'
-                                >
-                                    {letter}
-                                </motion.span>
-                            ))}
-                            &nbsp;
-                            {middleInitial.map((letter, index) => (
-                                <motion.span
-                                    style={{ display: "inline-block" }}
-                                    key={index}
-                                    variants={letterVariants}
-                                    whileHover='bounce'
-                                >
-                                    {letter}
-                                </motion.span>
-                            ))}
-                            &nbsp;
-                            {lastNameLetters.map((letter, index) => (
-                                <motion.span
-                                    style={{ display: "inline-block" }}
-                                    key={index}
-                                    variants={letterVariants}
-                                    whileHover='bounce'
-                                >
-                                    {letter}
-                                </motion.span>
-                            ))}
-                        </span>
-                    </h1>
-                    <h2 className="font-semibold text-2xl text-blue-300 sm:max-lg:text-center">Applications Developer</h2>
-                    <p className='text-gray-300 max-w-xl leading-relaxed sm:mx-auto lg:ml-0 sm:max-md:text-center'>
-                        Welcome to my portfolio website! I create innovative and{" "}
-                        efficient solutions to real-world problems. Let&apos;s{" "}
-                        build something amazing together!
-                    </p>
-                    <div className='pt-10 items-center justify-center space-y-3 sm:space-x-6 sm:space-y-0 sm:flex lg:justify-start'>
-                    <Link to="/projects">
-                            <motion.div
-                                variants={ButtonVariants}
-                                initial="initial"
-                                animate="animate"
-                                whileHover='hover'
-                                whileTap='tap'
-                                className='px-7 py-3 w-full bg-blue-1 text-black font-medium text-center shadow-2xl hover:text-white rounded-md block sm:w-auto z-10'
+        <main className="bg-gray-900 text-gray-100">
+            <section className="relative isolate overflow-hidden border-b border-white/10">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-40 -top-52 h-[34rem] w-[34rem] rounded-full bg-blue-2/20 blur-[120px]"
+                />
+                <div className="relative mx-auto grid max-w-screen-xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-12 lg:py-32">
+                    <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: reduceMotion ? 0 : 0.45 }}
+                        className="max-w-2xl"
+                    >
+                        <p className="mb-5 font-mono text-sm font-medium uppercase tracking-[0.18em] text-cyan-300">
+                            Applications Developer
+                        </p>
+                        <h1 className="text-balance text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                            I build useful software across the stack.
+                        </h1>
+                        <p className="mt-6 max-w-xl text-lg leading-8 text-gray-300">
+                            I&apos;m Daniel Myers. My work spans React interfaces and
+                            .NET applications, with a focus on clear user flows and
+                            dependable data.
+                        </p>
+
+                        <div className="mt-9 flex flex-wrap gap-3">
+                            <Link
+                                to="/projects"
+                                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-cyan-300 px-5 font-semibold text-gray-950 transition hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
                             >
-                                    View My Projects
-                            </motion.div>
-                        </Link>
-                        <Link to="/about">
-                            <motion.div
-                                variants={ButtonVariants}
-                                initial="initial"
-                                animate="animate"
-                                whileHover='hover'
-                                whileTap='tap'
-                                className='mt-5 md:mt-0 px-7 py-3 w-full bg-gray-700 text-white font-medium text-center shadow-2xl hover:text-white rounded-md block sm:w-auto z-10'
+                                Explore selected work
+                            </Link>
+                            <Link
+                                to="/about"
+                                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/20 px-5 font-semibold text-white transition hover:border-white/50 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
                             >
-                                    About Me
-                            </motion.div>
-                        </Link>
-                    </div>
-                </motion.div>
-                <motion.div
-                    className='flex-1 text-center md:mt-4 lg:mt-0 lg:ml-3 lg:pr-2 sm:max-md:pl-14'
-                    initial={{
-                        x: 150,
-                        opacity: 0,
-                        scale: 0
-                    }}
-                    animate={{
-                        scale: 1,
-                        opacity: 1,
-                        x: 0,
-                        transition: {
-                            ease: "circOut",
-                            duration: 1,
-                        },
-                    }}
-                    style={{ opacity }}
-                >
-                    {heroImage}
-                </motion.div>
+                                About me
+                            </Link>
+                        </div>
+
+                        <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400" aria-label="Core technologies">
+                            <li>React</li>
+                            <li aria-hidden="true" className="text-cyan-400">/</li>
+                            <li>.NET</li>
+                            <li aria-hidden="true" className="text-cyan-400">/</li>
+                            <li>SQL</li>
+                        </ul>
+                    </motion.div>
+
+                    <aside aria-label="Developer snapshot" className="mx-auto w-full max-w-xl lg:ml-auto">
+                        <div className="overflow-hidden rounded-2xl border border-white/15 bg-gray-950/90 shadow-2xl shadow-black/30 ring-1 ring-white/5">
+                            <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+                                <div aria-hidden="true" className="flex gap-1.5">
+                                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+                                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-300/80" />
+                                </div>
+                                <p className="font-mono text-xs text-gray-400">
+                                    <span aria-hidden="true"></span> ~/portfolio
+                                </p>
+                                <span className="ml-auto rounded-full border border-cyan-300/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-200">
+                                    FiraCode Nerd Font
+                                </span>
+                            </div>
+                            <div className="space-y-5 p-5 font-mono text-sm leading-6 sm:p-7">
+                                <div>
+                                    <p className="text-cyan-300"><span aria-hidden="true">$</span> cat profile</p>
+                                    <p className="mt-1 pl-4 text-gray-200">name: Daniel Myers</p>
+                                </div>
+                                <div>
+                                    <p className="pl-4 text-gray-200">role: Applications Developer</p>
+                                    <p className="pl-4 text-gray-200">stack: React · .NET · SQL</p>
+                                </div>
+                                <p className="text-gray-500" aria-hidden="true">▌</p>
+                            </div>
+                        </div>
+                        <p className="mt-3 text-right text-xs text-gray-500">
+                            A quick snapshot of my current toolkit
+                        </p>
+                    </aside>
+                </div>
             </section>
-            {/* <div className="absolute inset-0 max-w-md mx-auto h-72 blur-[118px]" style={{ background: "linear-gradient(152.92deg, rgba(192, 132, 252, 0.2) 4.54%, rgba(232, 121, 249, 0.26) 34.2%, rgba(192, 132, 252, 0.1) 77.55%)" }}></div> */}
-            <div
-                className='absolute inset-0 blur-[118px] max-w-lg h-[800px] mx-auto sm:max-w-3xl sm:h-[400px]'
-                style={{
-                    background:
-                        "linear-gradient(106.89deg, rgba(192, 132, 252, 0.11) 15.73%, rgba(14, 165, 233, 0.41) 15.74%, rgba(232, 121, 249, 0.26) 56.49%, rgba(79, 70, 229, 0.4) 115.91%)",
-                    zIndex: 0
-                }}
-            ></div>
-        </div>
+
+            <section className="mx-auto max-w-screen-xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+                <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Selected work</p>
+                        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                            Projects across React and .NET
+                        </h2>
+                    </div>
+                    <Link
+                        to="/projects"
+                        className="inline-flex items-center gap-2 self-start font-medium text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:self-auto"
+                    >
+                        Browse all projects <span aria-hidden="true">→</span>
+                    </Link>
+                </div>
+
+                <div className="grid gap-5 lg:grid-cols-2">
+                    {featuredProjects.map((project, index) => (
+                        <article
+                            key={project.id}
+                            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 hover:bg-white/[0.05] motion-reduce:transform-none motion-reduce:transition-none sm:p-8"
+                        >
+                            <div className="flex items-start justify-between gap-4">
+                                <div>
+                                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-gray-500">
+                                        0{index + 1} / Course capstone
+                                    </p>
+                                    <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">
+                                        {project.title}
+                                    </h3>
+                                </div>
+                                <span aria-hidden="true" className="font-mono text-2xl text-cyan-300/70">↗</span>
+                            </div>
+                            <p className="mt-4 max-w-prose leading-7 text-gray-300">
+                                {project.featuredSummary}
+                            </p>
+                            <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                                {project.featuredStack.map((technology) => (
+                                    <li
+                                        key={technology}
+                                        className="rounded-full border border-white/10 bg-gray-950/60 px-3 py-1 font-mono text-xs text-gray-300"
+                                    >
+                                        {technology}
+                                    </li>
+                                ))}
+                            </ul>
+                            <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-7 inline-flex min-h-10 items-center gap-2 font-medium text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
+                            >
+                                View source <span aria-hidden="true">↗</span>
+                            </a>
+                        </article>
+                    ))}
+                </div>
+            </section>
+        </main>
     );
 };
 
