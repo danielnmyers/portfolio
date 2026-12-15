@@ -70,6 +70,10 @@ const Navbar = (props) => {
                     </motion.div>
                     <div className="md:hidden">
                         <motion.button
+                            type="button"
+                            aria-label={showSidebar ? "Close navigation" : "Open navigation"}
+                            aria-expanded={showSidebar}
+                            aria-controls="primary-navigation"
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }} 
                             className="text-gray-500 hover:text-blue-2" 
@@ -91,10 +95,11 @@ const Navbar = (props) => {
                 </div>
                 <div className={`flex-1 pb-3 mt-8 text-blue-1 md:block md:pb-4 md:mt-4 ${showSidebar ? 'block' : 'hidden'}`}>
                     <motion.ul
+                        id="primary-navigation"
                         variants={linkContainer}
                         initial="initial"
                         animate="animate"
-                        className="justify-end items-center space-y-6 md:flex md:space-x-6 md:space-y-0"
+                        className="flex flex-col items-center gap-6 md:flex-row md:justify-end"
                     >
                         {
                             navLinks.map((link, i) => (

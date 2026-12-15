@@ -95,7 +95,7 @@ const Contact = () => {
                 variants={ContactVariants}
                 className='relative z-10 container mx-auto pb-20 text-gray-600 sm:px-4 md:px-8'
             >
-                <div className='max-w-lg space-y-3 px-4 sm:mx-auto sm:text-center sm:px-0'>
+                <div className='flex max-w-lg flex-col gap-3 px-4 sm:mx-auto sm:text-center sm:px-0'>
                     <h1 className='text-cyan-400 text-2xl font-semibold'>
                         Contact Me
                     </h1>
@@ -116,7 +116,7 @@ const Contact = () => {
                     <form
                         onSubmit={sendEmail}
                         ref={refForm}
-                        className='space-y-5'
+                        className='flex flex-col gap-5'
                     >
                         <div>
                             <label htmlFor='contact-name' className='font-medium'>Full name</label>

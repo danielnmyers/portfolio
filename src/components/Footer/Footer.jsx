@@ -58,7 +58,7 @@ const Footer = () => {
                     soon!
                 </p>
             </div>
-            <ul className='items-center text-neutral-500 justify-center mt-8 space-y-5 sm:flex sm:space-x-4 sm:space-y-0'>
+            <ul className='mt-8 flex flex-col items-center justify-center gap-5 text-neutral-500 sm:flex-row sm:gap-4'>
                 {footerNavs.map((item, i) => (
                     <li key={i}>
                         <Link to={item.href} key={i}>
@@ -82,7 +82,7 @@ const Footer = () => {
                     &copy; 2023 - Daniel Myers - All rights reserved.
                 </div>
                 <div className='mt-6 sm:mt-0'>
-                    <ul className='flex items-center space-x-4'>
+                    <ul className='flex items-center gap-4'>
                         {/* <li className='w-10 h-10 border rounded-full flex items-center justify-center'>
                             <a href='javascript:void()'>
                                 <svg

@@ -73,7 +73,7 @@ const Hero = () => {
                                     FiraCode Nerd Font
                                 </span>
                             </div>
-                            <div className="space-y-5 p-5 font-mono text-sm leading-6 sm:p-7">
+                            <div className="flex flex-col gap-5 p-5 font-mono text-sm leading-6 sm:p-7">
                                 <div>
                                     <p className="text-cyan-300"><span aria-hidden="true">$</span> cat profile</p>
                                     <p className="mt-1 pl-4 text-gray-200">name: Daniel Myers</p>
