@@ -2,7 +2,17 @@
 
 ## Project overview
 
-This repository contains Daniel Myers's React portfolio, built with Vite. Pages are routed in `src/main.jsx`; shared navigation and footer live in `src/App.jsx`; page components and project content live under `src/components/`.
+This repository contains Daniel Myers's React portfolio, built with Vite. `src/main.jsx` mounts the React Router instance defined in `src/app/router/`. The shared site shell is `src/app/App.jsx`; page components and project content live under `src/components/`.
+
+## Page map
+
+- `/` — Home/hero and links to the project and about pages (`src/components/Hero/`).
+- `/projects` — Project cards and descriptions (`src/components/Projects/`; content in `projectsList.js`).
+- `/about` — Bio and experience/skills highlights (`src/components/About/`).
+- `/contact` — Contact details and contact form (`src/components/Contact/`).
+- Router errors — Shared fallback page (`src/components/ErrorPage/`).
+
+The navbar and footer wrap every page through `src/app/App.jsx`; route definitions and nav labels are in `src/app/router/routes.js` and `src/app/navLinks.js`.
 
 ## Working rules
 
