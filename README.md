@@ -2,7 +2,7 @@
 
 A single-page portfolio built with React, Vite, React Router, Tailwind CSS, and Framer Motion. The site includes a home page, project list, about page, and a contact form.
 
-The site was previously published on a domain that is no longer available. Project demo subdomains are configured through `VITE_PROJECT_DEMO_DOMAIN`; when unset, those demo links are shown as unavailable rather than sending visitors to stale destinations.
+The site was previously published on a domain that is no longer available. In local development, project demo links use loopback hosts such as `http://jammming.localhost/`. Hosted builds use `VITE_PROJECT_DEMO_DOMAIN`; when unset, demo links are shown as unavailable rather than sending visitors to stale destinations.
 
 ## Requirements
 
