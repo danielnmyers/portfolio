@@ -1,6 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 61rem;
+  --breakpoint-xl: 90rem;
+
+  --font-monserrat: "Monserrat";
+  --font-monserratAlternative: "Monserrat Alternative";
+  --font-ntr: "NRT";
+
+  --color-blue-1: #00d0fb;
+  --color-blue-2: #0075f9;
+  --color-blue-3: #2001ff;
+  --color-neutral-1: #313131;
+  --color-neutral-2: #1f1f1f;
+  --color-neutral-3: #0d0d0d;
+
+  --animate-wiggle: wiggle 1s ease-in-out 1;
+  --animate-bounce1s: bounce 1s ease-in-out 1;
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
 
 * {
   box-sizing: border-box;

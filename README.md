@@ -6,7 +6,7 @@ The site was previously published on a domain that is no longer available. Proje
 
 ## Requirements
 
-- Node.js 18 or newer (the project currently uses Vite 4).
+- Node.js 20.19+ or 22.12+ (required by Vite 8).
 - npm.
 
 ## Local development

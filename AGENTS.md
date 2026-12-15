@@ -12,7 +12,7 @@ This repository contains Daniel Myers's React portfolio, built with Vite. `src/m
 - `/contact` — Contact details and contact form (`src/components/Contact/`).
 - Router errors — Shared fallback page (`src/components/ErrorPage/`).
 
-The navbar and footer wrap every page through `src/app/App.jsx`; route definitions and nav labels are in `src/app/router/routes.js` and `src/app/navLinks.js`.
+The navbar and footer wrap every page through `src/app/App.jsx`; route definitions and nav labels are in `src/app/router/routes.jsx` and `src/app/navLinks.js`.
 
 ## Working rules
 
